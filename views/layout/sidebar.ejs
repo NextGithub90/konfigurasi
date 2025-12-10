@@ -1,0 +1,101 @@
+<div class="d-flex" id="wrapper">
+    <!-- Mobile Overlay -->
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+    <!-- Sidebar -->
+    <nav class="sidebar flex-shrink-0 p-3" id="accordionSidebar">
+        <a href="/dashboard"
+            class="sidebar-brand d-flex align-items-center justify-content-center mb-3 text-white text-decoration-none">
+            <div class="sidebar-brand-icon rotate-n-15 me-2">
+                <i class="fas fa-cubes fa-lg"></i>
+            </div>
+            <div class="sidebar-brand-text mx-3">Manajemen Stok</div>
+        </a>
+        <hr class="sidebar-divider my-0 bg-light">
+
+        <ul class="nav nav-pills flex-column mb-auto mt-3">
+            <li class="nav-item mb-2">
+                <a href="/dashboard" class="nav-link <%= path === '/dashboard' ? 'active' : '' %>">
+                    <i class="fas fa-fw fa-tachometer-alt me-2"></i>
+                    Dashboard
+                </a>
+            </li>
+
+            <li class="nav-header text-uppercase text-secondary fs-7 fw-bold mt-3 mb-2 px-3"
+                style="font-size: 0.75rem;">Master</li>
+            <li class="nav-item mb-2">
+                <a href="/products" class="nav-link <%= path.startsWith('/products') ? 'active' : '' %>">
+                    <i class="fas fa-fw fa-box me-2"></i>
+                    List Product
+                </a>
+            </li>
+
+            <li class="nav-header text-uppercase text-secondary fs-7 fw-bold mt-3 mb-2 px-3"
+                style="font-size: 0.75rem;">Transaksi</li>
+            <li class="nav-item mb-2">
+                <a href="/transactions/in" class="nav-link <%= path === '/transactions/in' ? 'active' : '' %>">
+                    <i class="fas fa-fw fa-arrow-circle-down me-2"></i>
+                    Stok Masuk
+                </a>
+            </li>
+            <li class="nav-item mb-2">
+                <a href="/transactions/out" class="nav-link <%= path === '/transactions/out' ? 'active' : '' %>">
+                    <i class="fas fa-fw fa-arrow-circle-up me-2"></i>
+                    Stok Keluar
+                </a>
+            </li>
+
+            <li class="nav-header text-uppercase text-secondary fs-7 fw-bold mt-3 mb-2 px-3"
+                style="font-size: 0.75rem;">Laporan</li>
+            <li class="nav-item mb-2">
+                <a href="/transactions/reports"
+                    class="nav-link <%= path === '/transactions/reports' ? 'active' : '' %>">
+                    <i class="fas fa-fw fa-file-alt me-2"></i>
+                    Laporan Barang
+                </a>
+            </li>
+
+            <li class="nav-item mt-4">
+                <form action="/settings/reset" method="POST"
+                    onsubmit="return confirm('PERINGATAN: Apakah Anda yakin ingin me-reset sistem? Semua data produk dan transaksi akan dihapus permanen!');">
+                    <button type="submit" class="nav-link btn btn-link text-warning w-100 text-start">
+                        <i class="fas fa-fw fa-exclamation-triangle me-2"></i>
+                        Reset System
+                    </button>
+                </form>
+            </li>
+
+            <li class="nav-item">
+                <a href="/logout" class="nav-link text-danger">
+                    <i class="fas fa-fw fa-sign-out-alt me-2"></i>
+                    Logout
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Main Content Wrapper -->
+    <div class="flex-grow-1 bg-light" style="height: 100vh; overflow-y: auto;">
+        <!-- Topbar -->
+        <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow-sm px-4">
+            <!-- Sidebar Toggle (Topbar) -->
+            <button id="sidebarToggle" class="btn btn-link rounded-circle me-3 text-secondary">
+                <i class="fa fa-bars"></i>
+            </button>
+
+            <h1 class="h5 mb-0 text-gray-800">
+                <%= title %>
+            </h1>
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item dropdown no-arrow">
+                    <span class="mr-2 d-none d-lg-inline text-gray-600 small">
+                        Halo, <b>
+                            <%= user ? user.username : 'User' %>
+                        </b>
+                    </span>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Page Content -->
+        <div class="container-fluid px-4 pb-4">

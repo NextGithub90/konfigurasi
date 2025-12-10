@@ -1,0 +1,45 @@
+<%- include('layout/header') %>
+    <%- include('layout/sidebar') %>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card shadow mb-4">
+                    <div class="card-header py-3">
+                        <h6 class="m-0 font-weight-bold text-primary">Tambah Produk Baru</h6>
+                    </div>
+                    <div class="card-body">
+                        <form action="/products/add" method="POST" enctype="multipart/form-data">
+                            <div class="mb-3">
+                                <label class="form-label">Kode Produk</label>
+                                <input type="text" name="code" class="form-control" required
+                                    placeholder="Contoh: PRD001">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Nama Produk</label>
+                                <input type="text" name="name" class="form-control" required>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Tipe</label>
+                                    <select name="type" class="form-select">
+                                        <option value="Satuan">Satuan</option>
+                                        <option value="Kemasan">Kemasan</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label">Gambar</label>
+                                <input type="file" name="image" class="form-control">
+                            </div>
+
+                            <div class="d-flex justify-content-end">
+                                <a href="/products" class="btn btn-secondary me-2">Batal</a>
+                                <button type="submit" class="btn btn-primary">Simpan</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <%- include('layout/footer') %>

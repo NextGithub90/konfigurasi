@@ -1,0 +1,199 @@
+<%- include('layout/header') %>
+    <%- include('layout/sidebar') %>
+
+        <!-- Page Content -->
+        <div class="container-fluid">
+
+            <!-- Stats Row -->
+            <div class="row mb-4">
+                <!-- Stok Masuk -->
+                <div class="col-xl-4 col-md-6 mb-4">
+                    <div class="card h-100 py-2 border-0 shadow-sm" style="border-radius: 10px;">
+                        <div class="card-body">
+                            <div class="row no-gutters align-items-center">
+                                <div class="col mr-2">
+                                    <div class="text-xs font-weight-bold text-secondary text-uppercase mb-1">Stok Masuk
+                                    </div>
+                                    <div class="h3 mb-0 font-weight-bold text-gray-800">
+                                        <%= stats.in %>
+                                    </div>
+                                </div>
+                                <div class="col-auto">
+                                    <div class="icon-circle bg-primary text-white"
+                                        style="width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                        <i class="fas fa-box fa-lg"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stok Keluar -->
+                <div class="col-xl-4 col-md-6 mb-4">
+                    <div class="card h-100 py-2 border-0 shadow-sm" style="border-radius: 10px;">
+                        <div class="card-body">
+                            <div class="row no-gutters align-items-center">
+                                <div class="col mr-2">
+                                    <div class="text-xs font-weight-bold text-secondary text-uppercase mb-1">Stok Keluar
+                                    </div>
+                                    <div class="h3 mb-0 font-weight-bold text-gray-800">
+                                        <%= stats.out %>
+                                    </div>
+                                </div>
+                                <div class="col-auto">
+                                    <div class="icon-circle bg-danger text-white"
+                                        style="width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                        <i class="fas fa-shopping-bag fa-lg"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Jumlah Stok -->
+                <div class="col-xl-4 col-md-6 mb-4">
+                    <div class="card h-100 py-2 border-0 shadow-sm" style="border-radius: 10px;">
+                        <div class="card-body">
+                            <div class="row no-gutters align-items-center">
+                                <div class="col mr-2">
+                                    <div class="text-xs font-weight-bold text-secondary text-uppercase mb-1">Jumlah Stok
+                                    </div>
+                                    <div class="h3 mb-0 font-weight-bold text-gray-800">
+                                        <%= stats.stock %>
+                                    </div>
+                                </div>
+                                <div class="col-auto">
+                                    <div class="icon-circle bg-warning text-white"
+                                        style="width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                        <i class="fas fa-list fa-lg"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content Row -->
+            <div class="row">
+
+
+
+                <!-- Product List -->
+                <div class="col-xl-7 col-lg-7">
+                    <div class="card shadow mb-4" style="border-radius: 15px;">
+                        <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between bg-white"
+                            style="border-top-left-radius: 15px; border-top-right-radius: 15px;">
+                            <h6 class="m-0 font-weight-bold text-primary">Daftar Sembako</h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table align-middle">
+                                    <thead class="text-secondary text-uppercase text-xs font-weight-bold">
+                                        <tr>
+                                            <th class="border-0">Gambar</th>
+                                            <th class="border-0">Kode Sembako</th>
+                                            <th class="border-0">Nama Sembako</th>
+                                            <th class="border-0 text-center">Jumlah Stok</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <% products.slice(0, 5).forEach(product=> { %>
+                                            <tr>
+                                                <td class="border-0">
+                                                    <% if (product.image_url) { %>
+                                                        <img src="<%= product.image_url %>" alt="<%= product.name %>"
+                                                            width="40" class="rounded">
+                                                        <% } else { %>
+                                                            <div class="bg-light rounded d-flex align-items-center justify-content-center text-muted"
+                                                                style="width: 40px; height: 40px;">
+                                                                <i class="fas fa-image"></i>
+                                                            </div>
+                                                            <% } %>
+                                                </td>
+                                                <td class="border-0 text-gray-600">
+                                                    <%= product.code %>
+                                                </td>
+                                                <td class="border-0">
+                                                    <div class="d-flex flex-column">
+                                                        <span class="text-gray-800">
+                                                            <%= product.name %>
+                                                        </span>
+                                                        <div class="progress mt-1" style="height: 5px; width: 100px;">
+                                                            <% // Simple logic for progress bar color let
+                                                                color='bg-primary' ; if(product.total_stock < 5)
+                                                                color='bg-danger' ; else if(product.total_stock < 20)
+                                                                color='bg-warning' ; else if(product.total_stock> 50)
+                                                                color = 'bg-success';
+                                                                %>
+                                                                <div class="progress-bar <%= color %>"
+                                                                    role="progressbar"
+                                                                    style="width: <%= Math.min(product.total_stock, 100) %>%">
+                                                                </div>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td class="border-0 text-center font-weight-bold">
+                                                    <%= product.total_stock %>
+                                                </td>
+                                            </tr>
+                                            <% }) %>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script>
+            // Data for Pie Chart
+            const products = <% - JSON.stringify(products || []) %>;
+            console.log('Products Data:', products);
+            const labels = products.map(p => p.name);
+            const data = products.map(p => p.total_stock);
+            const backgroundColors = [
+                '#4e73df', '#1cc88a', '#36b9cc', '#f6c23e', '#e74a3b',
+                '#858796', '#5a5c69', '#fd7e14', '#20c997', '#6610f2'
+            ];
+
+            var ctx = document.getElementById("myPieChart");
+            var myPieChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        data: data,
+                        backgroundColor: backgroundColors,
+                        hoverBackgroundColor: backgroundColors,
+                        hoverBorderColor: "rgba(234, 236, 244, 1)",
+                    }],
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    tooltips: {
+                        backgroundColor: "rgb(255,255,255)",
+                        bodyFontColor: "#858796",
+                        borderColor: '#dddfeb',
+                        borderWidth: 1,
+                        xPadding: 15,
+                        yPadding: 15,
+                        displayColors: false,
+                        caretPadding: 10,
+
+                    },
+                    legend: {
+                        display: true,
+                        position: 'bottom'
+                    },
+                    cutoutPercentage: 80,
+                },
+            });
+        </script>
+
+        <%- include('layout/footer') %>
